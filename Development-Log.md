@@ -31,4 +31,22 @@ Each entry documents what was done and what was learned.
 
 ---
 
+## 2025-09-27  
+
+### ✅ Achievements  
+- Implemented `stop()` API in **EdgeShell** with `std::condition_variable` and `std::mutex` to safely halt the real-time loop.  
+- Updated **RunCommand** to use `cv_.wait_for` for cooperative waiting.  
+- Simplified **StopCommand** to directly invoke `EdgeShell::stop()`.  
+- Extended CLI output: `stepSensor` and tick loop now print **sensor IDs** alongside values.  
+- Wrote integration tests (`tests/test_cli.cpp`) simulating REPL input via `std::istringstream` and redirected `std::cin/std::cout` to validate `run`/`stop` flows without blocking.  
+- Removed deprecated **EdgeCLI** menu-based interface.  
+- Added a comprehensive **README.md** for the SensorSimulator module.  
+- Cleaned up repo (removed accidental `.DS_Store` from version control).  
+
+### 🔍 Lessons Learned  
+- Testing REPL applications requires simulating `std::cin` / `std::cout` streams; otherwise tests block indefinitely.  
+- `condition_variable` is the right way to cooperatively control background threads (`run` / `stop`) in a CLI-driven simulation.  
+- Documentation (README) not only improves onboarding but also serves as a checkpoint for architectural clarity.  
+- Removing obsolete code (EdgeCLI) helps keep the project lean and focused.  
+
 *(End of entry — new logs will be appended below with dates.)*
